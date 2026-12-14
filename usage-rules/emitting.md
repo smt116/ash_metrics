@@ -73,6 +73,16 @@ down this list and stop at the first case that fits.
    `metadata:` takes anything shaped like Ash event metadata; a changeset's
    context is the usual thing to pass. Any map with a `tenant` key works.
 
+## Ash signals
+
+The `metrics` block has no entity or option for Ash signals; never invent
+one. To count signals, add a `Telemetry.Metrics.counter/2` bound to the
+`[:ash, :signal, :emitted]` event to the application's own metric list, next
+to `AshMetrics.metrics/0`, and give it `measurement: :system_time`, the
+event's only measurement. Ash executes the event once per emitted signal.
+Counters declared in a `metrics` block on the emitting action or on a
+listener's action are unaffected.
+
 ## Traps
 
 A `where:` on any of these changes whose condition reads an attribute —

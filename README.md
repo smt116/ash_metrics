@@ -394,6 +394,36 @@ computed and emitted once per node per period; see
 `AshMetrics.Poller.GenServer`, [polling with Oban](#polling-with-oban), and
 `AshMetrics.Poller` for implementing anything else.
 
+### Counting Ash signals
+
+The `metrics` block declares nothing for Ash signals. To count them, add a
+plain `Telemetry.Metrics` counter bound to Ash's `[:ash, :signal, :emitted]`
+event to your own metric list, next to `AshMetrics.metrics/0`:
+
+```elixir
+Telemetry.Metrics.counter("my_app.signal.emitted.count",
+  event_name: [:ash, :signal, :emitted],
+  measurement: :system_time,
+  tags: [:signal, :resource, :action],
+  tag_values: fn metadata ->
+    %{
+      signal: metadata.name,
+      resource: Ash.Resource.Info.short_name(metadata.resource),
+      action: metadata.action
+    }
+  end
+)
+```
+
+Ash executes the event once per emitted signal, so a bulk action counts once
+per record. The event's only measurement is `system_time`; name it with
+`measurement:`, as a reporter may skip a counter whose measurement is missing.
+Besides `name`, `resource` and `action`, the metadata carries `signal`, the
+payload struct, whose fields a tag can read, and `signal_module`, `tenant` and
+`actor`. Signals exist from Ash 3.36. Counters a `metrics` block declares on
+the emitting action or on a listener's action keep working, including for
+listeners delivered by `AshOban.Signals`.
+
 ### OpenTelemetry
 
 An application exporting through OpenTelemetry with the
