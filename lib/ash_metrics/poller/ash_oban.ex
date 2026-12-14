@@ -66,6 +66,16 @@ defmodule AshMetrics.Poller.AshOban do
   `AshMetrics.Gauge.Runner.emit/3`. The actions are not public, so extensions
   such as `ash_json_api` and `ash_graphql` do not expose them.
 
+  ## Per-node reporters
+
+  Each poll is one Oban job and runs on one node, so its result is emitted on
+  that node only. A reporter that keeps the last value per node, such as a
+  Prometheus scrape endpoint on every node, exposes on each other node the
+  value of the last poll that node happened to run, or none. This poller fits
+  a reporter that pushes or aggregates its values off the node, and
+  `AshMetrics.Backend.Otel`; a per-node last-value reporter needs
+  `AshMetrics.Poller.GenServer`, which polls on every node.
+
   ## What it does not do
 
   Zeroing a group that has drained means remembering the groups the previous

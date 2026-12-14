@@ -47,6 +47,13 @@ A resource that selects it must:
 The first two are compile errors naming the gauge. The third is not checked:
 an unregistered schedule simply never fires, and the gauge reports nothing.
 
+Each poll runs on one node, and its result is emitted on that node only.
+Never pair `AshMetrics.Poller.AshOban` with a reporter that keeps the last
+value per node, such as a Prometheus scrape endpoint on every node: every
+other node exposes a stale value or none. Use `AshMetrics.Poller.GenServer`
+with such a reporter, and keep the Oban poller for a reporter that pushes or
+aggregates values off the node, or for `AshMetrics.Backend.Otel`.
+
 Per gauge the transformer generates a private generic action named
 `__ash_metrics_emit_<gauge>__` and a matching entry in the resource's
 `oban.scheduled_actions`. Never call that action by hand — use

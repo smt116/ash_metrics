@@ -323,6 +323,9 @@ crontab in the host application's Oban configuration; the first two are compile
 errors naming the gauge. Zeroing a drained group is weaker than with the timer,
 since an Oban job has no state between runs. See `AshMetrics.Poller.AshOban`
 for all of it, and for the private action and schedule it generates per gauge.
+A reporter that keeps the last value per node, such as a Prometheus scrape
+endpoint on every node, needs the timer poller instead; see
+`AshMetrics.Poller.AshOban`.
 
 With `AshMetrics.Backend.Otel`, the poll's result is exported from the node
 that ran the job, one series per gauge for the cluster, and drained groups are
