@@ -45,10 +45,10 @@ module that imports `Telemetry.Metrics` — `MyAppWeb.Telemetry` in a generated
 Phoenix application — and adds `AshMetrics.Supervisor` to your application's
 children after the repositories and Oban. It never overwrites a value you have
 already chosen, prints the optional configuration keys with their defaults,
-prints how to select the Oban poller or the OpenTelemetry backend when
-`ash_oban` or `otel_telemetry_metrics` is among your dependencies, and prints a
-reporter snippet to add by hand when it finds no telemetry module. See
-`mix ash_metrics.install`.
+prints how to select the Oban poller, the OpenTelemetry backend or the Postgres
+gauge strategies when `ash_oban`, `otel_telemetry_metrics` or `ash_postgres` is
+among your dependencies, and prints a reporter snippet to add by hand when it
+finds no telemetry module. See `mix ash_metrics.install`.
 
 To install by hand, add the dependency:
 

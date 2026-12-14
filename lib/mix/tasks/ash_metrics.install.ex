@@ -29,6 +29,13 @@ if Code.ensure_loaded?(Igniter) do
     * `AshMetrics.Supervisor` is added to the application's children, after
       the repositories and Oban, because a gauge is answered by a query.
 
+    It prints how to select `AshMetrics.Poller.AshOban` when the application
+    depends on `ash_oban`, `AshMetrics.Backend.Otel` when it depends on
+    `otel_telemetry_metrics`, and the strategies
+    `AshMetrics.Gauge.Strategy.Postgres.Count` and
+    `AshMetrics.Gauge.Strategy.Postgres.OldestAge` when it depends on
+    `ash_postgres`.
+
     Nothing already configured is overwritten, so the task is safe to run
     again.
 
@@ -119,6 +126,25 @@ if Code.ensure_loaded?(Igniter) do
     See `AshMetrics.Backend.Otel`.
     """
 
+    # Printed when the application already depends on `ash_postgres`.
+    @postgres_strategies """
+    This application depends on `ash_postgres`, so a gauge on an
+    `AshPostgres.DataLayer` resource can select
+    `AshMetrics.Gauge.Strategy.Postgres.Count` or
+    `AshMetrics.Gauge.Strategy.Postgres.OldestAge` with `strategy:`. Each
+    returns what `AshMetrics.Gauge.Strategy.Count` or
+    `AshMetrics.Gauge.Strategy.OldestAge` returns on the same rows, every
+    group in one query per poll, or per tenant for a resource polled per
+    tenant:
+
+        gauge :backlog,
+          group_by: [:status],
+          strategy: AshMetrics.Gauge.Strategy.Postgres.Count
+
+    See `AshMetrics.Gauge.Strategy.Postgres.Count` and
+    `AshMetrics.Gauge.Strategy.Postgres.OldestAge`.
+    """
+
     # Printed when nothing in the application looks like the module a
     # reporter is configured from, which is the case for an application that
     # runs no reporter yet.
@@ -156,6 +182,7 @@ if Code.ensure_loaded?(Igniter) do
       |> Igniter.add_notice(@optional_keys)
       |> note_ash_oban_poller()
       |> note_otel_backend()
+      |> note_postgres_strategies()
     end
 
     @spec note_ash_oban_poller(Igniter.t()) :: Igniter.t()
@@ -171,6 +198,15 @@ if Code.ensure_loaded?(Igniter) do
     defp note_otel_backend(igniter) do
       if ProjectDeps.has_dep?(igniter, :otel_telemetry_metrics) do
         Igniter.add_notice(igniter, @otel_backend)
+      else
+        igniter
+      end
+    end
+
+    @spec note_postgres_strategies(Igniter.t()) :: Igniter.t()
+    defp note_postgres_strategies(igniter) do
+      if ProjectDeps.has_dep?(igniter, :ash_postgres) do
+        Igniter.add_notice(igniter, @postgres_strategies)
       else
         igniter
       end

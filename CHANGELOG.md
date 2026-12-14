@@ -8,6 +8,13 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `mix ash_metrics.install` prints how to select
+  `AshMetrics.Gauge.Strategy.Postgres.Count` and
+  `AshMetrics.Gauge.Strategy.Postgres.OldestAge` when the application depends
+  on `ash_postgres`.
+
 ### Changed
 
 - The package requires Ash 3.32 or later and Spark 2.6 or later.

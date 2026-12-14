@@ -68,5 +68,8 @@ value already chosen:
 It only prints, and writes nothing, for: the optional keys with their
 defaults; how to select `AshMetrics.Poller.AshOban` when the application
 depends on `ash_oban`; how to select `AshMetrics.Backend.Otel` when it
-depends on `otel_telemetry_metrics`; and a reporter snippet to add by hand
+depends on `otel_telemetry_metrics`; how to select
+`AshMetrics.Gauge.Strategy.Postgres.Count` or
+`AshMetrics.Gauge.Strategy.Postgres.OldestAge` with a gauge's `strategy:`
+when it depends on `ash_postgres`; and a reporter snippet to add by hand
 when no module imports `Telemetry.Metrics`.

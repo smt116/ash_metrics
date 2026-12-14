@@ -49,6 +49,12 @@ defmodule Mix.Tasks.AshMetrics.InstallTest do
                        "    [{:otel_telemetry_metrics, \"~> 0.1\"}]\n"
                      )
 
+  @mix_exs_with_ash_postgres String.replace(
+                               @mix_exs,
+                               "    []\n",
+                               "    [{:ash_postgres, \"~> 2.13\"}]\n"
+                             )
+
   @application """
   defmodule Test.Application do
     @moduledoc false
@@ -246,6 +252,34 @@ defmodule Mix.Tasks.AshMetrics.InstallTest do
       refute Enum.any?(
                igniter.notices,
                &String.contains?(&1, "AshMetrics.Backend.Otel")
+             )
+    end
+  end
+
+  describe "the Postgres strategies" do
+    test "are pointed at when the application depends on ash_postgres" do
+      igniter =
+        %{"mix.exs" => @mix_exs_with_ash_postgres}
+        |> phoenix_shaped_project()
+        |> install()
+
+      assert_has_notice(
+        igniter,
+        &String.contains?(&1, "strategy: AshMetrics.Gauge.Strategy.Postgres.Count")
+      )
+
+      assert_has_notice(
+        igniter,
+        &String.contains?(&1, "AshMetrics.Gauge.Strategy.Postgres.OldestAge")
+      )
+    end
+
+    test "are not mentioned when the application does not depend on ash_postgres" do
+      igniter = install(phoenix_shaped_project())
+
+      refute Enum.any?(
+               igniter.notices,
+               &String.contains?(&1, "AshMetrics.Gauge.Strategy.Postgres")
              )
     end
   end
