@@ -34,11 +34,11 @@ is too late for them.
 | `poller:` | compile time — it decides whether Oban schedules are generated |
 | `otp_app:` | runtime, on every call |
 | `name_builder:` | runtime, on every call |
-| `tag_extractor:` | runtime, on every call |
+| `tag_extractor:` | compile time — a verifier checks declared tags against its keys — and runtime, on every call |
 | `backend:` | runtime, on every call |
 | `poll:` | runtime, when the children are built |
-| `tenant_source:` | runtime, on every poll of a per-tenant gauge |
-| `queue` and `max_attempts` under `AshMetrics.Poller.AshOban` | runtime, when a schedule is built |
+| `tenant_source:` | compile time — a verifier rejects a per-tenant gauge without it — and runtime, on every poll of a per-tenant gauge |
+| `queue` and `max_attempts` under `AshMetrics.Poller.AshOban` | compile time — they are written into each generated schedule |
 
 A `poller:` that differs between compile time and runtime leaves the gauges
 with no poller at all.

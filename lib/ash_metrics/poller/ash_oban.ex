@@ -53,7 +53,8 @@ defmodule AshMetrics.Poller.AshOban do
         max_attempts: 1
 
   `max_attempts` defaults to one, so a failed poll waits for its next
-  schedule.
+  schedule. Both keys are read while the resource compiles; see
+  `AshMetrics.Config`.
 
   ## What it generates
 

@@ -66,8 +66,9 @@ if Code.ensure_loaded?(Igniter) do
           poll: true,
           tenant_source: nil
 
-    `poller` belongs in `config/config.exs` with the two keys that were
-    written: it is read while resources compile. `poll: false` was written to
+    `poller`, `tag_extractor` and `tenant_source` belong in
+    `config/config.exs` with the two keys that were written: they are read
+    while resources compile. `poll: false` was written to
     `config/test.exs`, where it stops the gauge pollers from starting.
     `tenant_source` is needed only by an application that declares a gauge on
     a resource which has to be polled per tenant.
@@ -86,8 +87,8 @@ if Code.ensure_loaded?(Igniter) do
           poller AshMetrics.Poller.AshOban
         end
 
-    `poller` is read while resources compile, so it belongs in
-    `config/config.exs`. The poller itself takes:
+    `poller` and the poller's own keys are read while resources compile, so
+    they belong in `config/config.exs`:
 
         config :ash_metrics, AshMetrics.Poller.AshOban,
           queue: :default,

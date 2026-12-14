@@ -20,11 +20,16 @@ defmodule AshMetrics.Config do
 
       config :ash_metrics, tenant_source: MyApp.Tenants
 
-  The values are read on each call, so most of them can be overridden from
-  `config/runtime.exs`. Two are read while resources compile and must be set in
-  `config/config.exs`: `prefix`, which a verifier requires, and `poller`, which
-  decides whether Oban schedules are generated for a resource. A `poller` that
-  differs between compile time and runtime leaves gauges with no poller at all.
+  The values are read on each call. Six are also, or only, read while
+  resources compile, and must be set in `config/config.exs`: `prefix`, which a
+  verifier requires; `poller`, which decides whether Oban schedules are
+  generated for a resource; `tag_extractor`, whose keys a verifier checks
+  declared tags against; `tenant_source`, which a verifier requires for a
+  gauge polled per tenant; and `queue` and `max_attempts` under
+  `AshMetrics.Poller.AshOban`, which are written into each generated schedule.
+  A value set only in `config/runtime.exs` is not seen by the compile-time
+  reads. A `poller` that differs between compile time and runtime leaves
+  gauges with no poller at all.
   """
 
   @app :ash_metrics
