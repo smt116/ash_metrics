@@ -485,6 +485,49 @@ poller emits from its own process, so assert on it after `allow/1` with the
 poller's pid or with `shared: true`, or call `AshMetrics.Gauge.Runner.emit/3`
 from the test process instead.
 
+## Public API
+
+Every change to the public API is listed in the changelog. The public API
+is:
+
+- the `metrics` DSL, and the fields of the structs `AshMetrics.Dsl.Counter`,
+  `AshMetrics.Dsl.Distribution` and `AshMetrics.Dsl.Gauge` that describe its
+  declarations;
+- the functions of `AshMetrics` and of `AshMetrics.Info`;
+- the configuration keys documented in `AshMetrics.Config`;
+- the behaviours `AshMetrics.Backend`, `AshMetrics.Gauge.Strategy`,
+  `AshMetrics.NameBuilder`, `AshMetrics.Poller`, `AshMetrics.TagExtractor`
+  and `AshMetrics.TenantSource`;
+- the bundled implementations of those behaviours, as modules to select by
+  name: `AshMetrics.Backend.Noop`, `AshMetrics.Backend.Otel`,
+  `AshMetrics.Gauge.Strategy.Count`, `AshMetrics.Gauge.Strategy.OldestAge`,
+  `AshMetrics.Gauge.Strategy.Postgres.Count`,
+  `AshMetrics.Gauge.Strategy.Postgres.OldestAge`,
+  `AshMetrics.NameBuilder.Default`, `AshMetrics.Poller.AshOban`,
+  `AshMetrics.Poller.GenServer` and `AshMetrics.TagExtractor.Default`;
+- the action changes `AshMetrics.Changes.IncrementOnChange`,
+  `AshMetrics.Changes.IncrementOnWrite` and
+  `AshMetrics.Changes.ObserveElapsed`, and the exception
+  `AshMetrics.Changes.TagLoadError`;
+- `AshMetrics.Supervisor`;
+- `AshMetrics.Gauge.Runner.poll/2` and `AshMetrics.Gauge.Runner.emit/3`;
+- `AshMetrics.Test` and `AshMetrics.Backend.Test`;
+- `mix ash_metrics.install`;
+- the metric names and the `:telemetry` event names the package produces.
+
+`AshMetrics.Backend.Otel` follows `opentelemetry_api_experimental`, and may
+change in a minor release when that package does.
+
+The following modules are not public API. They are documented for reference,
+and their functions may change in any release: `AshMetrics.Dsl`,
+`AshMetrics.Dsl.Tags`, `AshMetrics.Verifiers.VerifyChanges`,
+`AshMetrics.Verifiers.VerifyMetrics`, `AshMetrics.Verifiers.VerifyPrefix`,
+`AshMetrics.Verifiers.VerifyTenantSource`,
+`AshMetrics.Poller.AshOban.Transformer`,
+`AshMetrics.Gauge.Strategy.Postgres.Transformer`,
+`AshMetrics.Poller.AshOban.Cron`, `AshMetrics.Poller.AshOban.Emit` and
+`AshMetrics.Poller.AshOban.Memory`.
+
 ## Development
 
 `mix test` runs the whole suite except the Postgres integration tests, and
