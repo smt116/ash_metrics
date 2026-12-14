@@ -159,8 +159,8 @@ defmodule AshMetrics.MixProject do
 
   defp deps do
     [
-      {:ash, "~> 3.0"},
-      {:spark, "~> 2.2"},
+      {:ash, "~> 3.32"},
+      {:spark, "~> 2.6"},
       {:splode, "~> 0.3"},
       {:telemetry, "~> 1.0"},
       {:telemetry_metrics, "~> 1.0"},

@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- The package requires Ash 3.32 or later and Spark 2.6 or later.
+
 ## [0.6.0] - 2026-10-05
 
 ### Added
